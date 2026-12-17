@@ -71,7 +71,7 @@ const en = {
       },
       {
         cat: 'Workflow',
-        tags: ['GitHub','Git','Node.js'],
+        tags: ['GitHub','Git','Node.js','Vercel','Supabase'],
       },
       {
         cat: 'Marketing & Analytics',

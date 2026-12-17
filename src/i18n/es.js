@@ -71,7 +71,7 @@ const es = {
       },
       {
         cat: 'Flujo de Trabajo',
-        tags: ['GitHub','Git','Node.js'],
+        tags: ['GitHub','Git','Node.js','Vercel','Supabase'],
       },
       {
         cat: 'Marketing & Analytics',
