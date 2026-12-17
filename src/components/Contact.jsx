@@ -9,7 +9,7 @@ export default function Contact() {
   const c = t.contact
   const f = t.form
   const contactItems = [
-    { icon: '✉', label: 'Email', value: 'anglie.design@gmail.com', href: 'mailto:anglie.design@gmail.com' },
+    { icon: '✉', label: 'Email', value: 'aeparedest@gmail.com', href: 'mailto:aeparedest@gmail.com' },
     { icon: '📱', label: 'WhatsApp', value: c.whatsappValue, href: 'https://wa.me/56967531358' },
     { icon: 'in', label: 'LinkedIn', value: 'anglieparedes', href: 'https://linkedin.com/in/anglieparedes' },
     { icon: '📍', label: c.locationLabel, value: c.locationValue, href: null },

@@ -11,7 +11,7 @@ export default function Footer() {
       </a>
       <div className={styles.copy}>{t.footer.copy}</div>
       <div className={styles.links}>
-        <a href="mailto:anglie.design@gmail.com">{t.footer.email}</a>
+        <a href="mailto:aeparedest@gmail.com">{t.footer.email}</a>
         <a href="https://linkedin.com/in/anglieparedes" target="_blank" rel="noreferrer">LinkedIn</a>
         <a href="https://wa.me/56967531358" target="_blank" rel="noreferrer">WhatsApp</a>
       </div>
