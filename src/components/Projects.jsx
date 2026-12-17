@@ -266,6 +266,14 @@ const projects = [
     bg: '#0a1218', url: null,
     detail: 'Proyecto colaborativo en equipo para Sandiman, empresa chilena de ingeniería aplicada con más de 20 años en robótica industrial, levante hidráulico, intervención de tuberías y nanoburbujas, realizado dentro de Morestudio. Mi participación: diseño y desarrollo de todo el sitio, salvo el cotizador de productos, que hizo otro compañero. Creé un plugin propio con widgets de Elementor: header con mega menú para cuatro líneas de negocio y buscador con accesos rápidos; un inicio con carrusel de soluciones y cifras de la empresa; y una plantilla de página de servicio que se repite en más de 15 servicios, con qué resolvemos, aplicaciones, tecnología, ventajas, experiencia, proceso de trabajo y contacto, más migas de pan para orientarse. También diseñé la página de quiénes somos con trayectoria, misión, equipo y sucursales, un formulario de contacto que permite elegir el servicio de interés, la política de privacidad y el aviso de cookies según la ley chilena. Todo pensado para ordenar una oferta técnica muy amplia y que cada cliente llegue rápido a su solución. Próximamente en sandiman.cl.',
   },
+  {
+    num: '32', name: 'More Studio', cat: 'Landing',
+    type: 'Agencia de marketing · Landing page · WordPress',
+    tags: ['Landing page', 'WordPress', 'Elementor', 'Diseño web', 'UX/UI', 'Responsive', 'Formulario de contacto'],
+    bg: '#120a24', url: 'https://morestudio.cl',
+    detail: 'Diseño y desarrollo de la landing de More Studio, la agencia creativa donde trabajo. La página recorre servicios, resultados, proyectos, fotografía y testimonios de clientes, y siempre deja a mano la opción de agendar una llamada o pedir una cotización. Combina fondo oscuro, acentos morados y contadores con una galería de antes y después para mostrar el trabajo fotográfico. Desarrollada en WordPress con Elementor.',
+    mockup: { desktop: '/mockups/morestudio-desktop.webp', mobile: '/mockups/morestudio-mobile.webp' },
+  },
 ]
 
 // Vista previa liviana (public/mockups/preview); la imagen original se carga solo al ampliar

@@ -196,4 +196,8 @@ export const projectsEn = {
     type: 'Robotics and industrial engineering · WordPress + custom Elementor widgets · Morestudio',
     detail: 'Collaborative team project for Sandiman, a Chilean applied engineering company with over 20 years in industrial robotics, hydraulic lifting, pipe intervention and nanobubbles, done at Morestudio. My part: design and development of the entire site, except the product quote tool, which a teammate built. I created a custom plugin with Elementor widgets: a header with a mega menu for four business lines and a search with quick links; a home page with a solutions carousel and company figures; and a service page template used across more than 15 services, with what we solve, applications, technology, advantages, experience, work process and contact, plus breadcrumbs for orientation. I also designed the about us page with history, mission, team and branches, a contact form that lets visitors choose the service of interest, the privacy policy and a cookie notice compliant with Chilean law. Everything designed to organize a very broad technical offering so each client quickly reaches their solution. Coming soon at sandiman.cl.',
   },
+  '32': {
+    type: 'Marketing agency · Landing page · WordPress',
+    detail: 'Design and development of the landing page for More Studio, the creative agency where I work. The page covers services, results, projects, photography and client testimonials, and always keeps the option to book a call or request a quote close at hand. It combines a dark background, purple accents and counters with a before-and-after gallery that showcases the photography work. Built in WordPress with Elementor.',
+  },
 }
