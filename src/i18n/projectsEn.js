@@ -14,6 +14,7 @@ export const tagsEn = {
   'Plugin a medida': 'Custom plugin',
   'Integración Relbase': 'Relbase integration',
   'Cotizador B2B': 'B2B quote tool',
+  'Seguimiento de pedidos': 'Order tracking',
   'Validación RUT': 'RUT validation',
   'Cookies Ley chilena': 'Cookie consent (Chilean law)',
   'UX/UI mobile': 'Mobile UX/UI',
@@ -68,7 +69,7 @@ export const tagsEn = {
 export const projectsEn = {
   '01': {
     type: 'Dental e-commerce · WordPress + WooCommerce · Custom plugin',
-    detail: 'Collaborative team project for an online store of dental supplies. My part: redesign and development of the home page, integration with the Relbase invoicing system, and a quote system for clinics and Mercado Público (Chile\'s public procurement platform), with a request management panel and a weekly email report. I built the dynamic "Arrives today" notice, which, based on the day and time, tells customers whether their order qualifies for same-day dispatch, with a countdown and alerts in the cart, checkout and catalog. I also developed a custom plugin that bundles the site\'s tailor-made features: a new template for blog posts (with table of contents, categories and related products), a product search by name, SKU, brand or category, a quote tool for out-of-stock products, spam-protected forms with RUT (Chilean tax ID) validation, a cookie notice and privacy policy compliant with Chilean law, and product page improvements such as a sticky buy bar on mobile. Everything designed to make buying and requesting quotes simpler, faster and safer.',
+    detail: 'Team project for an online dental supply store, where I worked on the home page redesign and the custom development. I redesigned the entire purchase journey: a side cart showing progress toward free shipping, a single-page checkout with delivery or pickup, and order tracking. I also built a custom plugin with product search, a quote tool for clinics, a blog template and the "Arrives today" notice, which tells customers whether their order qualifies for same-day dispatch. On mobile, a new menu gives direct access to more than 80 brands. All to make buying and requesting quotes simpler and faster.',
   },
   '02': {
     type: 'Online psychological therapy · WordPress · Morestudio',
