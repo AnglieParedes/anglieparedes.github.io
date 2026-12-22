@@ -12,3 +12,20 @@
 @media (max-width: 768px) {
   .footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
 }
+
+/* Tablet: logo a la izquierda y enlaces a la derecha; abajo, línea fina y créditos */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .footer {
+    display: grid; grid-template-columns: auto 1fr; align-items: center;
+    gap: 1.75rem 2rem; padding: 2.5rem 4rem;
+  }
+  .logo img { height: 48px; width: auto; opacity: 1; }
+  .links { justify-self: end; gap: 2.5rem; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.8rem; color: #c0c0c0; }
+  .links a:hover { color: var(--orange); }
+  .copy {
+    grid-row: 2; grid-column: 1 / -1;
+    padding-top: 1.75rem; border-top: 1px solid #222;
+    font-size: 0.75rem; line-height: 1.6; color: #9a9a9a;
+  }
+}
