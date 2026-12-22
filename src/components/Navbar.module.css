@@ -113,3 +113,18 @@
 .soundOn svg path:last-child { stroke-dasharray: 20; animation: soundWave 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes soundWave { from { stroke-dashoffset: 20; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .soundOn svg path:last-child { animation: none; } }
+
+/* Contacto dentro del menú: solo en celular y tablet */
+.menuCta { display: none; }
+@media (max-width: 1024px) {
+  .links .menuCta { display: block; padding: 1.5rem 1.5rem 0.75rem; }
+  .links .menuCta a {
+    display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0.75rem 1.25rem;
+    background: var(--orange); color: var(--black); border: 0;
+    font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em;
+  }
+  .links .menuCta a:hover { background: var(--white); color: var(--black); }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .links .menuCta { padding: 1.75rem 4rem 1rem; }
+}

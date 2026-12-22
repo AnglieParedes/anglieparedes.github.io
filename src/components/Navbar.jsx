@@ -50,6 +50,10 @@ export default function Navbar() {
             </Link>
           </li>
         ))}
+        {/* En celular y tablet reemplaza al botón del header */}
+        <li className={styles.menuCta}>
+          <Link to="/#contact" onClick={() => setOpen(false)}>{t.nav.cta}</Link>
+        </li>
       </ul>
 
       <div className={styles.actions}>

@@ -25,9 +25,11 @@ const listeners = new Set()
 
 const buses = new WeakMap()
 
-// Salida común: filtro que quita brillo y un eco corto de sala
+// Salida común: filtro que quita brillo, un eco corto de sala y el volumen general
 function getBus(audio) {
   if (buses.has(audio)) return buses.get(audio)
+  const master = audio.createGain()
+  master.connect(audio.destination)
   const input = audio.createBiquadFilter()
   input.type = 'lowpass'
   input.frequency.value = 2600
@@ -41,14 +43,15 @@ function getBus(audio) {
   reverb.buffer = impulse
   const wet = audio.createGain()
   wet.gain.value = 0.28
-  input.connect(audio.destination)
-  input.connect(reverb).connect(wet).connect(audio.destination)
-  buses.set(audio, input)
-  return input
+  input.connect(master)
+  input.connect(reverb).connect(wet).connect(master)
+  const bus = { input, master }
+  buses.set(audio, bus)
+  return bus
 }
 
 export function schedule(audio, name) {
-  const bus = getBus(audio)
+  const { input } = getBus(audio)
   const now = audio.currentTime + 0.005
   for (const [at, freq, length, volume, attack] of SOUNDS[name]) {
     for (const [ratio, level, part] of PARTIALS) {
@@ -61,7 +64,7 @@ export function schedule(audio, name) {
       gain.gain.setValueAtTime(0.0001, start)
       gain.gain.exponentialRampToValueAtTime(volume * level, start + attack)
       gain.gain.exponentialRampToValueAtTime(0.0001, end)
-      osc.connect(gain).connect(bus)
+      osc.connect(gain).connect(input)
       osc.start(start)
       osc.stop(end + 0.02)
     }
@@ -77,8 +80,14 @@ export function playSound(name) {
   } catch { /* navegador sin Web Audio: el sitio funciona igual, sin sonido */ }
 }
 
+// Al silenciar baja también lo que esté sonando, sin corte brusco
+export function setMuted(audio, muted) {
+  getBus(audio).master.gain.setTargetAtTime(muted ? 0 : 1, audio.currentTime, muted ? 0.015 : 0.001)
+}
+
 export function toggleSound() {
   enabled = !enabled
+  if (ctx) setMuted(ctx, !enabled)
   try { localStorage.setItem(KEY, enabled ? 'on' : 'off') } catch { /* no se recuerda la preferencia */ }
   playSound('on')
   listeners.forEach(fn => fn())
