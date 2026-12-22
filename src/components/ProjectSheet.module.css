@@ -170,3 +170,18 @@
   .about { margin-bottom: var(--gap); }
   .media { gap: 1rem; }
 }
+
+/* Cascada al abrir: cada bloque sube y se enfoca, a la par del sonido */
+@media (prefers-reduced-motion: no-preference) {
+  .eyebrow, .title, .type, .body > * { animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .eyebrow { animation-delay: 0.08s; }
+  .title { animation-delay: 0.14s; }
+  .type { animation-delay: 0.2s; }
+  .actions { animation-delay: 0.26s; }
+  .views { animation-delay: 0.32s; }
+  .about { animation-delay: 0.38s; }
+  .scope { animation-delay: 0.44s; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); filter: blur(8px); }
+}

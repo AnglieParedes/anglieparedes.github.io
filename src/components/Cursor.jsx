@@ -1,4 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+
+// Hay mouse o trackpad, sin importar el ancho de la ventana
+const MOUSE = '(hover: hover) and (pointer: fine)'
 
 export default function Cursor() {
   const dotRef = useRef(null)
@@ -6,11 +9,27 @@ export default function Cursor() {
   const pos = useRef({ x: 0, y: 0 })
   const ring = useRef({ x: 0, y: 0 })
   const raf = useRef(null)
+  const [hasMouse, setHasMouse] = useState(() => window.matchMedia(MOUSE).matches)
 
   useEffect(() => {
-    if (window.matchMedia('(max-width: 768px), (hover: none)').matches) return
+    const media = window.matchMedia(MOUSE)
+    const onChange = () => setHasMouse(media.matches)
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [])
+
+  useEffect(() => {
+    if (!hasMouse) return
+    const html = document.documentElement
+    let shown = false
 
     const onMove = (e) => {
+      // el cursor normal se oculta (global.css) solo cuando el propio ya está a la vista
+      if (!shown) {
+        shown = true
+        ring.current = { x: e.clientX, y: e.clientY }
+        html.classList.add('custom-cursor')
+      }
       pos.current = { x: e.clientX, y: e.clientY }
       if (dotRef.current) {
         dotRef.current.style.transform = `translate(${e.clientX - 5}px, ${e.clientY - 5}px)`
@@ -31,21 +50,22 @@ export default function Cursor() {
     return () => {
       window.removeEventListener('mousemove', onMove)
       cancelAnimationFrame(raf.current)
+      html.classList.remove('custom-cursor')
     }
-  }, [])
+  }, [hasMouse])
 
-  if (typeof window !== 'undefined' && window.matchMedia('(max-width: 768px), (hover: none)').matches) return null
+  if (!hasMouse) return null
 
   return (
     <>
-      <div ref={dotRef} style={{
+      <div ref={dotRef} className="cursor-part" style={{
         position: 'fixed', top: 0, left: 0,
         width: 10, height: 10,
         background: 'var(--orange)', borderRadius: '50%',
         pointerEvents: 'none', zIndex: 9999,
         willChange: 'transform',
       }} />
-      <div ref={ringRef} style={{
+      <div ref={ringRef} className="cursor-part" style={{
         position: 'fixed', top: 0, left: 0,
         width: 36, height: 36,
         border: '1px solid rgba(255,68,0,0.5)',

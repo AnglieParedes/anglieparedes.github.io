@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { createPortal } from 'react-dom'
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion'
 import { useLang } from '../i18n/LanguageContext'
+import { playSound } from '../sound/uiSound'
 import mock from './Projects.module.css'
 import styles from './ProjectSheet.module.css'
 
@@ -23,7 +24,7 @@ const pressable = (onPress, label) => ({
   'aria-label': label,
   onClick: onPress,
   onKeyDown: (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPress() }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click() }
   },
 })
 
@@ -77,7 +78,7 @@ function Viewer({ item, name, closeLabel, onClose }) {
         ? <video src={item.src} className={styles.viewerMedia} controls autoPlay loop playsInline onClick={e => e.stopPropagation()} />
         : <img src={item.src} alt={name} className={styles.viewerMedia} />
       )}
-      <button type="button" className={styles.viewerClose} onClick={onClose} autoFocus>{closeLabel}</button>
+      <button type="button" className={styles.viewerClose} data-sound="tick" onClick={onClose} autoFocus>{closeLabel}</button>
     </div>
   )
 }
@@ -109,7 +110,7 @@ export default function ProjectSheet({ project, m, onClose }) {
   const settle = useCallback((to, velocity = 0) => {
     if (closing.current) return
     const target = to === 'full' ? 0 : snaps.current[to]
-    if (to === 'closed') closing.current = true
+    if (to === 'closed') { closing.current = true; playSound('close') }
     else {
       snapRef.current = to
       setSnap(to)
@@ -215,6 +216,7 @@ export default function ProjectSheet({ project, m, onClose }) {
         const stops = [['full', 0], ['closed', closed]]
         if (half) stops.push(['half', half])
         stops.sort((a, b) => Math.abs(a[1] - end) - Math.abs(b[1] - end))
+        if (stops[0][0] !== 'closed' && stops[0][0] !== snapRef.current) playSound('tick')
         settle(stops[0][0], v)
       }
       g = null
@@ -302,10 +304,11 @@ export default function ProjectSheet({ project, m, onClose }) {
             <button
               type="button"
               className={styles.handle}
+              data-sound={canExpand ? 'tick' : 'none'}
               onClick={onHandle}
               aria-label={!canExpand ? pt.closeAria : snap === 'full' ? pt.collapse : pt.expand}
             />
-            <button type="button" className={styles.close} onClick={close} aria-label={pt.closeAria} data-nodrag>
+            <button type="button" className={styles.close} onClick={close} aria-label={pt.closeAria} data-nodrag data-sound="none">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
             </button>
             <div className={styles.eyebrow}>{m.num} — {m.cat}</div>

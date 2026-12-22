@@ -29,11 +29,12 @@ body {
   font-family: var(--font-body);
   line-height: 1.6;
   overflow-x: hidden;
-  cursor: none;
 }
 
-a { cursor: none; }
-button { cursor: none; }
+/* Cursor propio (Cursor.jsx): reemplaza al normal solo cuando está activo */
+.cursor-part { visibility: hidden; }
+.custom-cursor .cursor-part { visibility: visible; }
+.custom-cursor :is(body, a, button) { cursor: none; }
 
 img { max-width: 100%; height: auto; display: block; }
 

@@ -21,6 +21,7 @@ const en = {
     ],
     cta: 'Contact',
     menu: 'menu',
+    sound: 'Site sounds',
   },
 
   hero: {

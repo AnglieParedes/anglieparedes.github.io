@@ -317,6 +317,7 @@ export default function Projects({ hideHeader = false }) {
     {categories.map(cat => (
       <button
         key={cat}
+        data-sound="tick"
         className={`${styles.filter} ${active === cat ? styles.filterActive : ''}`}
         onClick={() => setActive(cat)}
       >
@@ -349,9 +350,10 @@ export default function Projects({ hideHeader = false }) {
                 role="button"
                 tabIndex={0}
                 aria-haspopup="dialog"
+                data-sound="open"
                 onClick={() => setModal(base)}
                 onKeyDown={e => {
-                  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setModal(base) }
+                  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click() }
                 }}
               >
                 <div className={styles.cardTop}>
