@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import FadeUp from './FadeUp'
 import { useLang } from '../i18n/LanguageContext'
 import styles from './Services.module.css'
@@ -28,7 +29,7 @@ export default function Services() {
                   <li key={f}><span className={styles.arrow}>→</span>{f}</li>
                 ))}
               </ul>
-              <a href="#contact" className={styles.planCta}>{s.cta}</a>
+              <Link to="/#contact" className={styles.planCta}>{s.cta}</Link>
             </div>
           </FadeUp>
         ))}

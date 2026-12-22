@@ -57,7 +57,7 @@ a.itemVal:hover { color: var(--orange); }
 .btn.sent { background: #111; color: var(--orange); border: 1px solid var(--orange); }
 
 @media (max-width: 768px) {
-  .contact { padding: 5rem 1.5rem; }
+  .contact { padding: 5rem 1.5rem; scroll-margin-top: 1.5rem; }
   .grid { grid-template-columns: 1fr; gap: 3rem; }
   .row2 { grid-template-columns: 1fr; }
 }

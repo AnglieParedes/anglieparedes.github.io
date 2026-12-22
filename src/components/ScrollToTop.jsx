@@ -6,18 +6,17 @@ import { useLocation, useNavigationType } from 'react-router-dom'
 export default function ScrollToTop() {
   const location = useLocation()
   const type = useNavigationType()
-  const previous = useRef(null)
+  const mounted = useRef(false)
 
   useLayoutEffect(() => {
-    const { pathname, hash } = location
-    const firstLoad = previous.current === null
-    const samePage = previous.current === pathname
-    previous.current = pathname
+    const { hash } = location
+    const firstLoad = !mounted.current
+    mounted.current = true
     if (type === 'POP' && !(firstLoad && hash)) return
 
     const target = hash && document.getElementById(hash.slice(1))
-    // desde otra página se llega directo; dentro de la misma, con desplazamiento suave
-    if (target) target.scrollIntoView({ behavior: samePage ? 'smooth' : 'instant', block: 'start' })
+    // siempre directo: un desplazamiento suave se puede interrumpir a medio camino
+    if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' })
     else window.scrollTo({ top: 0, behavior: 'instant' })
   }, [location, type])
 
