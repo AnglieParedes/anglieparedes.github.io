@@ -82,7 +82,7 @@ export default function Navbar() {
         ))}
       </div>
 
-      <a href="/#contact" className={styles.cta}>{t.nav.cta}</a>
+      <Link to="/#contact" className={styles.cta}>{t.nav.cta}</Link>
       </div>
 
       <button className={styles.burger} onClick={() => setOpen(!open)} aria-label={t.nav.menu}>
