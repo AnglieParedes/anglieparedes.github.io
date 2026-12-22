@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Cursor from './components/Cursor'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
 import Experiencia from './pages/Experiencia'
 import Portafolio from './pages/Portafolio'
@@ -10,6 +11,7 @@ import Servicios from './pages/Servicios'
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Cursor />
       <Navbar />
       <main>
