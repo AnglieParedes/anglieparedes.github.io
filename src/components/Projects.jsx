@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import FadeUp from './FadeUp'
+import ProjectSheet from './ProjectSheet'
 import { useLang } from '../i18n/LanguageContext'
 import { projectsEn, tagsEn, categoriesEn } from '../i18n/projectsEn'
 import styles from './Projects.module.css'
@@ -276,55 +277,15 @@ const projects = [
   },
 ]
 
-// Vista previa liviana (public/mockups/preview); la imagen original se carga solo al ampliar
-const preview = (src) => src.replace('/mockups/', '/mockups/preview/').replace('isabel.mobile', 'isabel-mobile')
-
-const siteLabel = (p) => p.url ? new URL(p.url).hostname.replace(/^www\./, '') : p.name.toLowerCase().replace(/[^a-z0-9]/g, '') + '.cl'
-
-function BrowserMockup({ src, url, alt, onClick }) {
-  return (
-    <div className={styles.browser} onClick={onClick}>
-      <div className={styles.browserBar}>
-        <span className={styles.browserDots}><i /><i /><i /></span>
-        <span className={styles.browserUrl}>{url}</span>
-      </div>
-      <div className={styles.browserScreen}>
-        <img src={src} alt={alt} className={styles.scrollOnHover} loading="lazy" decoding="async" />
-      </div>
-    </div>
-  )
-}
-
-function PhoneMockup({ src, alt, onClick, autoScroll, large }) {
-  return (
-    <div className={`${styles.phone} ${large ? styles.phoneLarge : ''}`} onClick={large ? e => e.stopPropagation() : onClick}>
-      <div className={styles.phoneScreen}>
-        <div className={styles.phoneStatus}>
-          <span>9:41</span>
-          <span className={styles.phoneIcons}>
-            <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
-            <svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5Zm-4.2-4.3L2.2 5.6a8.2 8.2 0 0 1 11.6 0l-1.6 1.6a5.9 5.9 0 0 0-8.4 0ZM.6 4 0 3.4a11.3 11.3 0 0 1 16 0l-.6.6-.9.9a10 10 0 0 0-13 0L.6 4Z"/></svg>
-            <svg viewBox="0 0 27 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><path d="M24 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" opacity=".4"/></svg>
-          </span>
-        </div>
-        <div className={styles.phoneIsland} />
-        <div className={large ? styles.phoneScrollArea : styles.phoneViewport}>
-          <img src={src} alt={alt} className={large ? styles.phoneImgFull : autoScroll ? styles.phoneAutoScroll : styles.scrollOnHover} loading="lazy" decoding="async" />
-        </div>
-        <div className={styles.phoneHomeBar} />
-      </div>
-    </div>
-  )
-}
+// Etiquetas visibles en la tarjeta; la lista completa está en el panel de detalle
+const CARD_TAGS = 4
 
 export default function Projects({ hideHeader = false }) {
   const { lang, t } = useLang()
   const pt = t.projects
   const [active, setActive] = useState('Todos')
   const [modal, setModal] = useState(null)
-  const [mobileFullscreen, setMobileFullscreen] = useState(false)
-  const [desktopFullscreen, setDesktopFullscreen] = useState(false)
-  const [galleryFullscreen, setGalleryFullscreen] = useState(null)
+  const closeModal = useCallback(() => setModal(null), [])
 
   const visible = projects.filter(p => [p.cat, p.cat2, p.cat3].some(c => c && !hiddenCategories.includes(c)))
   const filtered = (active === 'Todos' ? visible : visible.filter(p => p.cat === active || p.cat2 === active || p.cat3 === active))
@@ -336,14 +297,6 @@ export default function Projects({ hideHeader = false }) {
     if (lang !== 'en') return p
     const en = projectsEn[p.num] || {}
     return { ...p, ...en, cat: categoriesEn[p.cat] || p.cat, tags: p.tags.map(x => tagsEn[x] || x) }
-  }
-  const m = modal ? localize(modal) : null
-
-  const closeModal = () => {
-    setModal(null)
-    setMobileFullscreen(false)
-    setDesktopFullscreen(false)
-    setGalleryFullscreen(null)
   }
 
   return (
@@ -393,21 +346,31 @@ export default function Projects({ hideHeader = false }) {
               <div
                 className={`${styles.card} ${p.highlight ? styles.wideCard : ''}`}
                 style={{ background: p.bg }}
+                role="button"
+                tabIndex={0}
+                aria-haspopup="dialog"
                 onClick={() => setModal(base)}
+                onKeyDown={e => {
+                  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setModal(base) }
+                }}
               >
-                <div className={styles.bgLabel} style={{ '--len': Math.max(...p.name.split(' ').map(w => w.length), Math.ceil(p.name.length / 2)) }}>{p.name.toUpperCase()}</div>
-                <div className={styles.hoverLayer} />
-                {p.highlight && <span className={styles.featBadge}>{pt.featured}</span>}
-                {p.wip && <span className={styles.wipBadge}>{pt.soon}</span>}
-                <div className={styles.info}>
+                <div className={styles.cardTop}>
                   <span className={styles.num}>{p.num}</span>
-                  <div className={styles.name}>{p.name}</div>
-                  <div className={styles.type}>{p.type}</div>
-                  <div className={styles.tags}>
-                    {p.tags.map(t => <span key={t} className={styles.tag}>{t}</span>)}
-                  </div>
+                  {p.highlight && <span className={styles.featBadge}>{pt.featured}</span>}
+                  {p.wip && <span className={styles.wipBadge}>{pt.soon}</span>}
                 </div>
-                <div className={styles.viewHint}>{pt.viewDetail}</div>
+                <div className={styles.poster} aria-hidden="true">
+                  <div className={styles.bgLabel} style={{ '--len': Math.max(...p.name.split(' ').map(w => w.length), Math.ceil(p.name.length / 2)) }}>{p.name.toUpperCase()}</div>
+                </div>
+                <div className={styles.info}>
+                  <h3 className={styles.name}>{p.name}</h3>
+                  <p className={styles.type}>{p.type}</p>
+                  <div className={styles.tags}>
+                    {p.tags.slice(0, CARD_TAGS).map(tag => <span key={tag} className={styles.tag}>{tag}</span>)}
+                    {p.tags.length > CARD_TAGS && <span className={styles.tagMore}>+{p.tags.length - CARD_TAGS}</span>}
+                  </div>
+                  <span className={styles.viewHint}>{pt.viewDetail}</span>
+                </div>
               </div>
             </motion.div>
             )
@@ -415,100 +378,7 @@ export default function Projects({ hideHeader = false }) {
         </AnimatePresence>
       </motion.div>
 
-      <AnimatePresence>
-        {modal && (
-          <>
-            <motion.div className={styles.overlay} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={closeModal} />
-            <motion.div className={styles.modalWrap} initial={{opacity:0,y:40}} animate={{opacity:1,y:0}} exit={{opacity:0,y:20}} transition={{ease:[0.22,1,0.36,1],duration:0.4}}>
-            <div className={styles.modal}>
-              <button className={styles.close} onClick={closeModal} aria-label={pt.closeAria}>✕</button>
-              <div className={styles.modalNum}>{m.num} — {m.cat}</div>
-              <h3 className={styles.modalName}>{m.name} {m.wip && <span className={styles.wipBadgeModal}>{pt.soon}</span>}</h3>
-              <p className={styles.modalDetail}>{m.detail}</p>
-              <div className={styles.modalTags}>
-                {m.tags.map(t => <span key={t} className={styles.tag}>{t}</span>)}
-              </div>
-              {modal.mockup && (
-                <div className={modal.mockup.mobile ? styles.mockupRow : styles.mockupRowSingle}>
-                  <div className={styles.mockupDesktop}>
-                    <span className={styles.mockupLabel}>Desktop <span className={styles.clickHint}>· {pt.hoverDesktop}</span></span>
-                    <BrowserMockup src={preview(modal.mockup.desktop)} url={siteLabel(modal)} alt={modal.name + ' desktop'} onClick={() => setDesktopFullscreen(true)} />
-                  </div>
-                  {modal.mockup.mobile && (
-                    <div className={styles.mockupMobile}>
-                      <span className={styles.mockupLabel}>Mobile <span className={styles.clickHint}>· {pt.hoverMobile}</span></span>
-                      <PhoneMockup src={preview(modal.mockup.mobile)} alt={modal.name + ' mobile'} autoScroll={modal.mockup.mobileScroll} onClick={() => setMobileFullscreen(true)} />
-                    </div>
-                  )}
-                </div>
-              )}
-              {modal.gallery && (
-                <div className={styles.gallery} style={{display:'grid', gridTemplateColumns:'repeat(3, 1fr)', gap:'0.75rem', marginTop:'1.5rem'}}>
-                  {modal.gallery.map((item, i) =>
-                    item.endsWith('.mp4') ? (
-                      <video
-                        key={i}
-                        src={item}
-                        onClick={() => setGalleryFullscreen(item)}
-                        style={{cursor:'pointer', width:'100%', height:'160px', objectFit:'cover', borderRadius:'6px'}}
-                        muted
-                        loop
-                        playsInline
-                        onMouseEnter={e => e.target.play()}
-                        onMouseLeave={e => { e.target.pause(); e.target.currentTime = 0 }}
-                      />
-                    ) : (
-                      <img
-                        key={i}
-                        src={item}
-                        alt={modal.name + ' ' + (i + 1)}
-                        className={styles.galleryImg}
-                        onClick={() => setGalleryFullscreen(item)}
-                        style={{cursor:'pointer', width:'100%', height:'160px', objectFit:'cover', borderRadius:'6px'}}
-                      />
-                    )
-                  )}
-                </div>
-              )}
-              {mobileFullscreen && modal.mockup?.mobile && (
-                <div className={styles.fullscreenOverlay} onClick={() => setMobileFullscreen(false)}>
-                  <PhoneMockup src={modal.mockup.mobile} alt="mobile fullscreen" large />
-                  <span className={styles.fullscreenClose}>{pt.close}</span>
-                </div>
-              )}
-              {desktopFullscreen && modal.mockup?.desktop && (
-                <div className={styles.fullscreenOverlay} onClick={() => setDesktopFullscreen(false)}>
-                  <div className={styles.fullscreenDesktop}>
-                    <img src={modal.mockup.desktop} alt="desktop fullscreen" className={styles.fullscreenDesktopImg} />
-                  </div>
-                  <span className={styles.fullscreenClose}>{pt.close}</span>
-                </div>
-              )}
-              {galleryFullscreen && (
-                <div className={styles.fullscreenOverlay} onClick={() => setGalleryFullscreen(null)}>
-                  {galleryFullscreen.endsWith('.mp4') ? (
-                    <video src={galleryFullscreen} style={{maxWidth:'70%', maxHeight:'75vh', borderRadius:'8px'}} controls autoPlay loop playsInline onClick={e => e.stopPropagation()} />
-                  ) : (
-                    <img src={galleryFullscreen} alt="fullscreen" style={{maxWidth:'70%', maxHeight:'75vh', objectFit:'contain', borderRadius:'8px'}} />
-                  )}
-                  <span className={styles.fullscreenClose}>{pt.close}</span>
-                </div>
-              )}
-              {modal.url && (
-                <a href={modal.url} target="_blank" rel="noreferrer" className={styles.modalLink}>
-                  {m.urlLabel || pt.visit}
-                </a>
-              )}
-              {modal.url2 && (
-                <a href={modal.url2} target="_blank" rel="noreferrer" className={styles.modalLink} style={{marginTop:'0.75rem'}}>
-                  {m.url2Label}
-                </a>
-              )}
-            </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      {modal && <ProjectSheet key={modal.num} project={modal} m={localize(modal)} onClose={closeModal} />}
     </section>
   )
 }

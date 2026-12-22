@@ -11,7 +11,8 @@
   backdrop-filter: blur(16px);
   border-bottom-color: #1a1a1a;
 }
-.logo img { height: 48px; width: auto; }
+.logo { flex-shrink: 0; }
+.logo img { height: 48px; width: auto; max-width: none; }
 
 .links {
   display: flex; gap: 2.5rem; list-style: none;
@@ -19,7 +20,7 @@
 .links a {
   font-size: 0.78rem; letter-spacing: 0.12em;
   text-transform: uppercase; color: #aaa;
-  text-decoration: none; transition: color 0.2s;
+  text-decoration: none; transition: color 0.2s; white-space: nowrap;
   font-family: var(--font-display); font-weight: 600;
 }
 .links a:hover { color: var(--orange); }
@@ -45,7 +46,7 @@
 .x1 { transform: rotate(45deg) translate(4px, 4px) !important; }
 .x2 { transform: rotate(-45deg) translate(4px, -4px) !important; }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .nav {
     padding: 1rem 1.5rem;
     z-index: 100;
@@ -74,6 +75,11 @@
     font-size: 0.85rem;
   }
 }
+/* Tablet: mismo menú que en celular, con márgenes más amplios */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .nav { padding: 1rem 4rem; }
+  .links a { padding: 1.1rem 4rem; }
+}
 .links a.active { color: var(--orange); }
 
 .actions { display: flex; align-items: center; gap: 1.5rem; }
@@ -91,6 +97,6 @@
 .langBtn.langActive { color: var(--orange); }
 .langBtn + .langBtn { border-left: 1px solid #333; padding-left: 0.6rem; }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .actions { margin-left: auto; margin-right: 1rem; }
 }

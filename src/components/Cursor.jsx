@@ -8,7 +8,7 @@ export default function Cursor() {
   const raf = useRef(null)
 
   useEffect(() => {
-    if (window.matchMedia('(max-width: 768px)').matches) return
+    if (window.matchMedia('(max-width: 768px), (hover: none)').matches) return
 
     const onMove = (e) => {
       pos.current = { x: e.clientX, y: e.clientY }
@@ -34,7 +34,7 @@ export default function Cursor() {
     }
   }, [])
 
-  if (typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches) return null
+  if (typeof window !== 'undefined' && window.matchMedia('(max-width: 768px), (hover: none)').matches) return null
 
   return (
     <>
