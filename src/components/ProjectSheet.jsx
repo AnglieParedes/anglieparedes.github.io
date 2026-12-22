@@ -7,7 +7,7 @@ import styles from './ProjectSheet.module.css'
 
 // Celular y tablet (también tablet horizontal). Mantener igual que en ProjectSheet.module.css
 const TOUCH = '(max-width: 1024px), (hover: none) and (pointer: coarse)'
-const HALF = 0.62 // parte de la pantalla que ocupa el panel a media altura
+const HALF = 0.7 // parte de la pantalla que ocupa el panel a media altura
 
 // Vista previa liviana (public/mockups/preview); la imagen original se carga solo al ampliar
 const preview = (src) => src.replace('/mockups/', '/mockups/preview/').replace('isabel.mobile', 'isabel-mobile')
@@ -328,7 +328,8 @@ export default function ProjectSheet({ project, m, onClose }) {
             )}
 
             {hasMedia && (
-              <>
+              <section className={styles.views}>
+                <h4 className={styles.section}>{pt.views}<span>{pt.mediaHint}</span></h4>
                 <div className={styles.media}>
                   {mockup && (
                     <div className={styles.mediaDesktop} {...pressable(() => setViewer({ kind: 'desktop', src: mockup.desktop }), `${m.name} desktop · ${pt.enlarge}`)}>
@@ -355,14 +356,20 @@ export default function ProjectSheet({ project, m, onClose }) {
                     </div>
                   ))}
                 </div>
-                <p className={styles.hint}>{pt.mediaHint}</p>
-              </>
+              </section>
             )}
 
-            <p className={styles.detail}>{m.detail}</p>
-            <ul className={styles.tags}>
-              {m.tags.map(tag => <li key={tag} className={mock.tag}>{tag}</li>)}
-            </ul>
+            <section className={styles.about}>
+              <h4 className={styles.section}>{pt.about}</h4>
+              <p className={styles.detail}>{m.detail}</p>
+            </section>
+
+            <section className={styles.scope}>
+              <h4 className={styles.section}>{pt.scope}</h4>
+              <ul className={styles.tags}>
+                {m.tags.map(tag => <li key={tag} className={mock.tag}>{tag}</li>)}
+              </ul>
+            </section>
           </div>
         </motion.div>
       </div>
